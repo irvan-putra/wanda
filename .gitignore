@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.glb
+*.vrm
+.compat_log.csv
