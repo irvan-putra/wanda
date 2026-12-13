@@ -4,6 +4,12 @@ A plan, not research. Dates are guesses and any phase can be dropped if an earli
 fails. Copied from the roadmap on the Dreamport notes page
 (https://vanipy.com/kaji/dreamport/).
 
+## Where it stands
+
+Early idea. Nothing here is a product. The first goal is only to find out whether one
+avatar format can survive a trip through a few different apps. The first small tools are in
+`scripts/`.
+
 ## Phase 0: now to 17 Dec 2026, watch and read
 
 - [ ] Read Dreamport's launch terms when they appear: what it allows, what it charges,
