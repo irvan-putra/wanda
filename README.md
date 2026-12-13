@@ -15,7 +15,7 @@ federated chat, and nothing that carries identity across third-party apps. The r
 sources and reasoning are in the public notes:
 https://vanipy.com/kaji/dreamport/
 
-See [`TODO.md`](TODO.md) for the plan and where it stands.
+See [`TODO.md`](TODO.md) for the plan and where it stands: each phase points at its issue.
 
 ## Scripts
 
