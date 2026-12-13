@@ -15,11 +15,7 @@ federated chat, and nothing that carries identity across third-party apps. The r
 sources and reasoning are in the public notes:
 https://vanipy.com/kaji/dreamport/
 
-## Status
-
-Early idea. Nothing here is a product. The first goal is only to find out whether one
-avatar format can survive a trip through a few different apps. See `TODO.md` for the plan
-and `scripts/` for the first small tools.
+See [`TODO.md`](TODO.md) for the plan and where it stands.
 
 ## Scripts
 
