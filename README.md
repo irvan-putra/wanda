@@ -33,6 +33,6 @@ Run the tests with `python3 -m unittest discover tests`.
 - Say what is converted and under which permission. Respect each avatar's license.
 - No personal data in the repo.
 
-License: MIT, see `LICENSE`.
+License: AGPL-3.0, see `LICENSE`.
 
 Built with AI assistance. Not everything by Irvan.
