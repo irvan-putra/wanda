@@ -35,4 +35,15 @@ Run the tests with `python3 -m unittest discover tests`.
 
 License: AGPL-3.0, see `LICENSE`.
 
+## Roadmap
+
+One line per open item, and the line points at the issue that carries it.
+
+- [#1 Phase 0: watch and read, now to 17 Dec 2026](https://github.com/irvan-putra/wanda/issues/1)
+- [#2 Phase 1: prove the format, about 1 to 2 months](https://github.com/irvan-putra/wanda/issues/2)
+- [#3 Phase 2: a demo world, about 2 to 4 months](https://github.com/irvan-putra/wanda/issues/3)
+- [#4 Phase 3: people and legal, in parallel from phase 1](https://github.com/irvan-putra/wanda/issues/4)
+- [#5 Phase 4: a v0.1, about 6 months](https://github.com/irvan-putra/wanda/issues/5)
+- [#6 Script ideas](https://github.com/irvan-putra/wanda/issues/6)
+
 Built with AI assistance. Not everything by Irvan.
