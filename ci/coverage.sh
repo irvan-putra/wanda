@@ -41,4 +41,9 @@ RC
 COVERAGE_PROCESS_START="$work/coverage.rc" PYTHONPATH="$work" \
     python3 -m coverage run --rcfile="$work/coverage.rc" -m unittest discover tests
 python3 -m coverage combine --rcfile="$work/coverage.rc" --quiet
+# The report is the gate below; the lcov file is the same numbers in a shape the coverage record
+# can read. Written first so a run below 100 still leaves a figure to publish (Irvan, 28 December
+# 2026: a red run should still publish and record its point).
+mkdir -p coverage
+python3 -m coverage lcov --rcfile="$work/coverage.rc" -o coverage/lcov.info --quiet
 python3 -m coverage report --rcfile="$work/coverage.rc"

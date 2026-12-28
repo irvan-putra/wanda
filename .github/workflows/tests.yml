@@ -11,9 +11,17 @@ on:
 permissions:
   contents: read
 
+# The coverage job writes this run's point into coverage-history.json, so it is given write access
+# at the job level rather than here: the rest of the workflow stays read-only.
+
 jobs:
   coverage:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: coverage-record-${{ github.repository }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,3 +31,34 @@ jobs:
       - run: pip install coverage==7.16.2
       - name: tests, with coverage at 100%
         run: sh ci/coverage.sh
+      # The history lives where the work does: this repository writes its own point in its own
+      # run, and patuh reads these public files. always(): a red run's figure is a measurement,
+      # not a verdict, and the run below its gate is the one whose history matters most (Irvan,
+      # 28 December 2026). Not on pull_request: nothing to push to from a PR head.
+      - name: Record this run's coverage in the repository
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          test -f coverage/lcov.info || { echo "no lcov report found, so nothing was recorded"; exit 0; }
+          python3 tools/coverage_point.py --lcov coverage/lcov.info
+          git config user.name irvan-putra
+          git config user.email irvan.putra@gmail.com
+          git add coverage-history.json
+          if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
+          git commit -q -m "chore: record this run's coverage"
+          if git push -q; then echo pushed; exit 0; fi
+          attempt=1
+          while [ "$attempt" -le 5 ]; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 tools/coverage_point.py --lcov coverage/lcov.info
+            git config user.name irvan-putra
+            git config user.email irvan.putra@gmail.com
+            git add coverage-history.json
+            if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
+            git commit -q -m "chore: record this run's coverage"
+            if git push -q; then echo "pushed on attempt ${attempt}"; exit 0; fi
+            echo "attempt ${attempt} was rejected, retrying onto the new head"
+            attempt=$((attempt + 1))
+          done
+          echo "::error::the coverage record could not be pushed after 5 attempts"
+          exit 1
