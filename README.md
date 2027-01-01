@@ -45,6 +45,5 @@ One line per open item, and the line points at the issue that carries it.
 - [#4 Phase 3: people and legal, in parallel from phase 1](https://github.com/irvan-putra/wanda/issues/4)
 - [#5 Phase 4: a v0.1, about 6 months](https://github.com/irvan-putra/wanda/issues/5)
 - [#6 Script ideas](https://github.com/irvan-putra/wanda/issues/6)
-- [#7 Mutation testing: mutmut, the gate and the first measurement](https://github.com/irvan-putra/wanda/issues/7)
 
 Built with AI assistance. Not everything by Irvan.
