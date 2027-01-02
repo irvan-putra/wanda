@@ -33,6 +33,7 @@ jobs:
       # turn the gate red or green without a line of this repository changing.
       - run: pip install coverage==7.16.2
       - name: tests, with coverage at 100%
+        id: tests
         run: sh ci/coverage.sh
       # The history lives where the work does: this repository writes its own point in its own
       # run, and patuh reads these public files. always(): a red run's figure is a measurement,
@@ -59,7 +60,10 @@ jobs:
         run: |
           test -f "$RUNNER_TEMP/ratchet.ok" || { echo "the ratchet wrote no marker, so no floor was judged"; exit 1; }
       - name: Record this run's coverage in the repository
-        if: always() && github.event_name != 'pull_request'
+        # The tests passing is a condition of recording (patuh#76): a run whose unit tests failed
+        # measures what the failure left behind, and a point from it is a figure the ratchet then
+        # holds this repository to. The gate and the floor still run whatever happened.
+        if: always() && github.event_name != 'pull_request' && steps.tests.outcome == 'success'
         run: |
           test -f coverage/lcov.info || { echo "no lcov report found, so nothing was recorded"; exit 0; }
           COVERAGE_ROOT="$PWD" python3 "$RUNNER_TEMP/coverage_point.py" --lcov coverage/lcov.info --source-path scripts
